@@ -150,167 +150,129 @@ a { color: inherit; text-decoration: none; }
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><clipPath id="animal-modal-clip" clipPathUnits="objectBoundingBox"><path d="M0.501,0.005 L0.501,0.005 L0.523,0.005 L0.549,0.006 C0.704,0.01,0.796,0.017,0.825,0.027 L0.827,0.028 C0.872,0.045,0.939,0.044,0.978,0.17 C1,0.254,1,0.365,0.99,0.505 L0.988,0.513 C0.979,0.558,0.971,0.598,0.965,0.633 C0.956,0.689,0.979,0.77,0.964,0.865 C0.953,0.928,0.921,0.966,0.869,0.979 C0.821,0.986,0.773,0.992,0.726,0.995 L0.712,0.996 L0.694,0.997 C0.648,1,0.586,1,0.507,1 L0.501,1 L0.464,1 C0.385,1,0.325,0.998,0.283,0.995 C0.234,0.992,0.184,0.987,0.133,0.979 C0.081,0.966,0.05,0.928,0.039,0.865 C0.023,0.77,0.047,0.689,0.037,0.633 C0.031,0.595,0.023,0.552,0.013,0.505 C-0.006,0.365,-0.002,0.254,0.024,0.17 C0.064,0.045,0.13,0.045,0.174,0.028 L0.175,0.028 C0.204,0.017,0.303,0.009,0.474,0.005 L0.501,0.005" /></clipPath></defs></svg>
-<div id="root"></div>
-<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script type="text/babel" data-presets="react,typescript">
-const { useState } = React;
+<header class="site-header"><div class="wrap header-inner">
+  <div class="logo"><div class="logo-mark" aria-hidden="true"></div>
+    <div><div class="logo-name">小岛慢邮</div><div class="logo-sub">一封慢慢寄出的信</div></div></div>
+  <nav class="nav">
+    <button class="btn btn-text btn-middle">首页</button>
+    <button class="btn btn-text btn-middle">归档</button>
+    <button class="btn btn-text btn-middle">关于</button>
+    <button class="btn btn-primary btn-small" data-open-modal>订阅更新</button>
+  </nav>
+</div></header>
 
-function Button({ type = 'default', size = 'middle', onClick, children }) {
-  return <button className={`btn btn-${type} btn-${size}`} onClick={onClick}>{children}</button>;
-}
-function Input({ value, onChange, placeholder, action }) {
-  return (
-    <div className="input-pill">
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-      {action}
-    </div>
-  );
-}
-function Card({ hoverable, pattern, className = '', children, onClick }) {
-  const cls = `card ${hoverable ? 'card-hoverable' : ''} ${pattern ? 'card-pattern-' + pattern : ''} ${className}`;
-  return <div className={cls} onClick={onClick}>{children}</div>;
-}
-function Title({ color = '', children }) {
-  return <span className={`title-ribbon ${color}`}>{children}</span>;
-}
-function Tag({ color = 'default', children }) {
-  return <span className={`tag tag-${color}`}>{children}</span>;
-}
-function Tabs({ items, activeKey, onChange }) {
-  return (
-    <div className="tabs-bar" role="tablist">
-      {items.map((it) => (
-        <button key={it.key} role="tab" aria-selected={activeKey === it.key}
-          className={`tab-btn ${activeKey === it.key ? 'active' : ''}`}
-          onClick={() => onChange(it.key)}>{it.label}</button>
-      ))}
-    </div>
-  );
-}
-function Divider() { return <div className="divider" aria-hidden="true"></div>; }
-function Modal({ open, onClose, children }) {
-  if (!open) return null;
-  return (
-    <div className="modal-mask" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-content">{children}</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="title-ribbon">欢迎来到小岛</span>
+    <h1>把日子过成<br />一封慢慢寄出的信</h1>
+    <p>这里记录散步、读书和手作里的小事。没有大事发生，也没有关系——平平常常的一天，也值得写下来。</p>
+    <div class="hero-search"><div class="input-pill">
+      <input id="search" type="text" placeholder="搜一搜文章，比如：贝壳" />
+      <button class="btn btn-primary btn-small">搜索</button>
+    </div></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <div class="main-grid">
+    <section>
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="all">全部</button>
+        <button class="tab-btn" data-tab="life">生活</button>
+        <button class="tab-btn" data-tab="read">阅读</button>
+        <button class="tab-btn" data-tab="craft">手作</button>
       </div>
-    </div>
-  );
+      <div class="posts" id="posts">
+          <article class="card card-hoverable post-card" data-cat="life" data-text="周末去海边，捡了一上午贝壳退潮后的沙滩像刚被翻开的绘本。挑了几颗完整的带回家，洗干净摆在窗台上，阳光一照，整个房间都慢了下来。">
+            <span class="tag tag-teal">生活</span>
+            <h3>周末去海边，捡了一上午贝壳</h3><p>退潮后的沙滩像刚被翻开的绘本。挑了几颗完整的带回家，洗干净摆在窗台上，阳光一照，整个房间都慢了下来。</p>
+            <div class="post-meta"><span>2026-11-28</span><span>阅读约 4 分钟</span></div>
+          </article>
+          <article class="card card-hoverable post-card" data-cat="read" data-text="读完一本关于植物的书原来阳台上那盆薄荷一直在悄悄换叶。书里说观察植物最好的办法不是拍照，而是每天在同一个时间去看它一眼。">
+            <span class="tag tag-yellow">阅读</span>
+            <h3>读完一本关于植物的书</h3><p>原来阳台上那盆薄荷一直在悄悄换叶。书里说观察植物最好的办法不是拍照，而是每天在同一个时间去看它一眼。</p>
+            <div class="post-meta"><span>2026-11-24</span><span>阅读约 6 分钟</span></div>
+          </article>
+          <article class="card card-hoverable post-card" data-cat="craft" data-text="第一次自己做手账封面用旧布料和硬纸板拼的，针脚歪歪扭扭，但合上本子的那一刻特别满足。手作的意义大概就是允许不完美。">
+            <span class="tag tag-pink">手作</span>
+            <h3>第一次自己做手账封面</h3><p>用旧布料和硬纸板拼的，针脚歪歪扭扭，但合上本子的那一刻特别满足。手作的意义大概就是允许不完美。</p>
+            <div class="post-meta"><span>2026-11-19</span><span>阅读约 5 分钟</span></div>
+          </article>
+          <article class="card card-hoverable post-card" data-cat="life" data-text="给阳台的小菜园换了新土小番茄的苗比上周高了一截。换土、浇水、把枯叶摘掉，一套动作做完，心里也跟着清爽了不少。">
+            <span class="tag tag-teal">生活</span>
+            <h3>给阳台的小菜园换了新土</h3><p>小番茄的苗比上周高了一截。换土、浇水、把枯叶摘掉，一套动作做完，心里也跟着清爽了不少。</p>
+            <div class="post-meta"><span>2026-11-15</span><span>阅读约 3 分钟</span></div>
+          </article>
+          <article class="card card-hoverable post-card" data-cat="read" data-text="重读小时候最喜欢的故事隔了很多年再翻开，情节几乎全忘了，感动却还在。有些书不是读完的，是留着长大以后再读一遍的。">
+            <span class="tag tag-yellow">阅读</span>
+            <h3>重读小时候最喜欢的故事</h3><p>隔了很多年再翻开，情节几乎全忘了，感动却还在。有些书不是读完的，是留着长大以后再读一遍的。</p>
+            <div class="post-meta"><span>2026-11-10</span><span>阅读约 7 分钟</span></div>
+          </article>
+          <article class="card card-hoverable post-card" data-cat="craft" data-text="用干花做了一张书签散步时收集的花瓣，夹在厚书里压了一周。做成书签后，每次翻书都像又走了一遍那条小路。">
+            <span class="tag tag-pink">手作</span>
+            <h3>用干花做了一张书签</h3><p>散步时收集的花瓣，夹在厚书里压了一周。做成书签后，每次翻书都像又走了一遍那条小路。</p>
+            <div class="post-meta"><span>2026-11-05</span><span>阅读约 4 分钟</span></div>
+          </article>
+        <div class="card" id="empty" style="display:none"><div class="empty">这一页还空着，换个关键词试试吧。</div></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card card-pattern-teal">
+        <div class="avatar" aria-hidden="true"></div>
+        <h4>关于岛主</h4>
+        <p>一位喜欢散步、读书和做手工的岛上居民。在这里慢慢写字，慢慢更新。</p>
+      </div>
+      <div class="card">
+        <h4>文章分类</h4>
+        <ul><li><span>生活</span><span>2 篇</span></li><li><span>阅读</span><span>2 篇</span></li><li><span>手作</span><span>2 篇</span></li></ul>
+      </div>
+      <div class="card card-pattern-yellow">
+        <h4>慢邮订阅</h4>
+        <p style="margin-bottom:14px">新文章写好后，第一时间寄到你的邮箱。</p>
+        <div class="input-pill"><input id="mail" type="email" placeholder="你的邮箱地址" />
+        <button class="btn btn-primary btn-small" data-open-modal>订阅</button></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-name">小岛慢邮</div>
+  <p>慢慢写，慢慢寄。<br />页面风格：animal-island-ui</p>
+</div></footer>
+
+<div class="modal-mask" id="modal" style="display:none">
+  <div class="modal-box"><div class="modal-content">
+    <h3>订阅成功</h3>
+    <p>谢谢你登岛。下一封慢邮会在新文章写好后，轻轻送到你的邮箱里。</p>
+    <button class="btn btn-primary btn-middle" id="modal-close">好的</button>
+  </div></div>
+</div>
+
+<script>
+var tab = 'all';
+function applyFilter() {
+  var q = document.getElementById('search').value.trim();
+  var n = 0;
+  document.querySelectorAll('#posts .post-card').forEach(function(card) {
+    var ok = (tab === 'all' || card.dataset.cat === tab) && (q === '' || card.dataset.text.indexOf(q) !== -1);
+    card.style.display = ok ? '' : 'none';
+    if (ok) n++;
+  });
+  document.getElementById('empty').style.display = n === 0 ? '' : 'none';
 }
-
-const POSTS = [
-  { id: 1, cat: 'life', catLabel: '生活', tagColor: 'teal', title: '周末去海边，捡了一上午贝壳', excerpt: '退潮后的沙滩像刚被翻开的绘本。挑了几颗完整的带回家，洗干净摆在窗台上，阳光一照，整个房间都慢了下来。', date: '2026-11-28', read: '4 分钟' },
-  { id: 2, cat: 'read', catLabel: '阅读', tagColor: 'yellow', title: '读完一本关于植物的书', excerpt: '原来阳台上那盆薄荷一直在悄悄换叶。书里说观察植物最好的办法不是拍照，而是每天在同一个时间去看它一眼。', date: '2026-11-24', read: '6 分钟' },
-  { id: 3, cat: 'craft', catLabel: '手作', tagColor: 'pink', title: '第一次自己做手账封面', excerpt: '用旧布料和硬纸板拼的，针脚歪歪扭扭，但合上本子的那一刻特别满足。手作的意义大概就是允许不完美。', date: '2026-11-19', read: '5 分钟' },
-  { id: 4, cat: 'life', catLabel: '生活', tagColor: 'teal', title: '给阳台的小菜园换了新土', excerpt: '小番茄的苗比上周高了一截。换土、浇水、把枯叶摘掉，一套动作做完，心里也跟着清爽了不少。', date: '2026-11-15', read: '3 分钟' },
-  { id: 5, cat: 'read', catLabel: '阅读', tagColor: 'yellow', title: '重读小时候最喜欢的故事', excerpt: '隔了很多年再翻开，情节几乎全忘了，感动却还在。有些书不是读完的，是留着长大以后再读一遍的。', date: '2026-11-10', read: '7 分钟' },
-  { id: 6, cat: 'craft', catLabel: '手作', tagColor: 'pink', title: '用干花做了一张书签', excerpt: '散步时收集的花瓣，夹在厚书里压了一周。做成书签后，每次翻书都像又走了一遍那条小路。', date: '2026-11-05', read: '4 分钟' },
-];
-const TABS = [
-  { key: 'all', label: '全部' },
-  { key: 'life', label: '生活' },
-  { key: 'read', label: '阅读' },
-  { key: 'craft', label: '手作' },
-];
-
-function App() {
-  const [tab, setTab] = useState('all');
-  const [query, setQuery] = useState('');
-  const [mail, setMail] = useState('');
-  const [modal, setModal] = useState(false);
-  const shown = POSTS.filter((p) => (tab === 'all' || p.cat === tab) && (query.trim() === '' || (p.title + p.excerpt).includes(query.trim())));
-  return (
-    <div>
-      <header className="site-header">
-        <div className="wrap header-inner">
-          <div className="logo">
-            <div className="logo-mark" aria-hidden="true"></div>
-            <div>
-              <div className="logo-name">小岛慢邮</div>
-              <div className="logo-sub">一封慢慢寄出的信</div>
-            </div>
-          </div>
-          <nav className="nav">
-            <Button type="text">首页</Button>
-            <Button type="text">归档</Button>
-            <Button type="text">关于</Button>
-            <Button type="primary" size="small" onClick={() => setModal(true)}>订阅更新</Button>
-          </nav>
-        </div>
-      </header>
-
-      <main className="wrap">
-        <section className="hero">
-          <Title>欢迎来到小岛</Title>
-          <h1>把日子过成<br />一封慢慢寄出的信</h1>
-          <p>这里记录散步、读书和手作里的小事。没有大事发生，也没有关系——平平常常的一天，也值得写下来。</p>
-          <div className="hero-search">
-            <Input value={query} onChange={setQuery} placeholder="搜一搜文章，比如：贝壳"
-              action={<Button type="primary" size="small">搜索</Button>} />
-          </div>
-        </section>
-
-        <Divider />
-
-        <div className="main-grid">
-          <section>
-            <Tabs items={TABS} activeKey={tab} onChange={setTab} />
-            <div className="posts tab-panel" key={tab + query}>
-              {shown.length === 0 && <Card><div className="empty">这一页还空着，换个关键词试试吧。</div></Card>}
-              {shown.map((p) => (
-                <Card key={p.id} hoverable className="post-card">
-                  <Tag color={p.tagColor}>{p.catLabel}</Tag>
-                  <h3>{p.title}</h3>
-                  <p>{p.excerpt}</p>
-                  <div className="post-meta"><span>{p.date}</span><span>阅读约 {p.read}</span></div>
-                </Card>
-              ))}
-            </div>
-          </section>
-
-          <aside className="side">
-            <Card pattern="teal">
-              <div className="avatar" aria-hidden="true"></div>
-              <h4>关于岛主</h4>
-              <p>一位喜欢散步、读书和做手工的岛上居民。在这里慢慢写字，慢慢更新。</p>
-            </Card>
-            <Card>
-              <h4>文章分类</h4>
-              <ul>
-                <li><span>生活</span><span>2 篇</span></li>
-                <li><span>阅读</span><span>2 篇</span></li>
-                <li><span>手作</span><span>2 篇</span></li>
-              </ul>
-            </Card>
-            <Card pattern="yellow">
-              <h4>慢邮订阅</h4>
-              <p style={{ marginBottom: '14px' }}>新文章写好后，第一时间寄到你的邮箱。</p>
-              <Input value={mail} onChange={setMail} placeholder="你的邮箱地址"
-                action={<Button type="primary" size="small" onClick={() => setModal(true)}>订阅</Button>} />
-            </Card>
-          </aside>
-        </div>
-      </main>
-
-      <footer className="site-footer">
-        <div className="wrap">
-          <div className="foot-name">小岛慢邮</div>
-          <p>慢慢写，慢慢寄。<br />页面风格：animal-island-ui</p>
-        </div>
-      </footer>
-
-      <Modal open={modal} onClose={() => setModal(false)}>
-        <h3>订阅成功</h3>
-        <p>谢谢你登岛。下一封慢邮会在新文章写好后，轻轻送到你的邮箱里。</p>
-        <Button type="primary" onClick={() => setModal(false)}>好的</Button>
-      </Modal>
-    </div>
-  );
-}
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active'); tab = btn.dataset.tab; applyFilter();
+  });
+});
+document.getElementById('search').addEventListener('input', applyFilter);
+var modal = document.getElementById('modal');
+document.querySelectorAll('[data-open-modal]').forEach(function(b) { b.addEventListener('click', function() { modal.style.display = 'flex'; }); });
+document.getElementById('modal-close').addEventListener('click', function() { modal.style.display = 'none'; });
+modal.addEventListener('click', function(e) { if (e.target === modal) modal.style.display = 'none'; });
 </script>
 </body>
 </html>
